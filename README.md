@@ -48,8 +48,6 @@ big-data-online-retail-ii/
 ## Sumber dataset
 
 - Kaggle mirror yang digunakan: https://www.kaggle.com/datasets/mashlyn/online-retail-ii-uci
-- Metadata dataset asal UCI: https://archive.ics.uci.edu/dataset/502/online+retail+ii
-- DOI UCI: https://doi.org/10.24432/C5CG6D
 
 Periksa lisensi dan ketentuan redistribusi pada sumber sebelum membagikan kembali file dataset. Untuk menghindari penyebaran data transaksi mentah, file CSV tidak dimasukkan ke repository publik.
 
