@@ -1,0 +1,15 @@
+SELECT
+  customer_segment,
+  COUNT(DISTINCT CustomerID) AS jumlah_pelanggan,
+  ROUND(
+    COUNT(DISTINCT CustomerID) * 100.0 /
+    SUM(COUNT(DISTINCT CustomerID)) OVER (), 2
+  ) AS persentase_pelanggan,
+  ROUND(SUM(monetary), 2) AS total_monetary,
+  ROUND(AVG(monetary), 2) AS rata_rata_monetary,
+  ROUND(
+    SUM(monetary) * 100.0 / SUM(SUM(monetary)) OVER (), 2
+  ) AS kontribusi_monetary
+FROM `big-data-online-retail-ii.online_retail_ii.customer_rfm`
+GROUP BY customer_segment
+ORDER BY total_monetary DESC;
