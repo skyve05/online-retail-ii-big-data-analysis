@@ -1,0 +1,15 @@
+SELECT
+  StockCode,
+  Description,
+  SUM(Quantity) AS total_unit_terjual,
+  COUNT(DISTINCT Invoice) AS jumlah_invoice,
+  ROUND(SUM(nilai_transaksi), 2) AS total_penjualan
+FROM `big-data-online-retail-ii.online_retail_ii.online_retail_analytics`
+WHERE is_cancellation = FALSE
+  AND Quantity > 0
+  AND Price > 0
+  AND StockCode NOT IN ('M', 'DOT', 'POST')
+  AND Description IS NOT NULL
+GROUP BY StockCode, Description
+ORDER BY total_penjualan DESC
+LIMIT 10;
