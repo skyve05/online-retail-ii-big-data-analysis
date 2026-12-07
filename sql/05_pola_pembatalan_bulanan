@@ -1,0 +1,12 @@
+SELECT
+  tahun,
+  bulan,
+  FORMAT('%04d-%02d', tahun, bulan) AS periode,
+  COUNT(DISTINCT Invoice) AS jumlah_invoice_batal,
+  COUNT(*) AS jumlah_baris_pembatalan,
+  SUM(ABS(Quantity)) AS total_unit_dibatalkan,
+  ROUND(SUM(ABS(nilai_transaksi)), 2) AS nilai_transaksi_dibatalkan
+FROM `big-data-online-retail-ii.online_retail_ii.online_retail_analytics`
+WHERE is_cancellation = TRUE
+GROUP BY tahun, bulan
+ORDER BY tahun, bulan;
