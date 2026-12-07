@@ -1,0 +1,11 @@
+SELECT
+  Country,
+  COUNT(DISTINCT Invoice) AS jumlah_invoice,
+  COUNT(*) AS jumlah_baris,
+  SUM(ABS(Quantity)) AS total_unit_negatif,
+  COUNTIF(CustomerID IS NULL) AS customer_id_kosong,
+  COUNTIF(Price = 0) AS price_nol
+FROM `big-data-online-retail-ii.online_retail_ii.online_retail_analytics`
+WHERE is_negative_qty_non_c = TRUE
+GROUP BY Country
+ORDER BY jumlah_baris DESC;
