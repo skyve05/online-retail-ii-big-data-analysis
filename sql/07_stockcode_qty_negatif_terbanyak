@@ -1,0 +1,14 @@
+SELECT
+  StockCode,
+  COALESCE(
+    STRING_AGG(DISTINCT Description, ' | '),
+    'Deskripsi tidak tersedia'
+  ) AS deskripsi_produk,
+  COUNT(DISTINCT Invoice) AS jumlah_invoice,
+  COUNT(*) AS jumlah_baris,
+  SUM(ABS(Quantity)) AS total_unit_negatif
+FROM `big-data-online-retail-ii.online_retail_ii.online_retail_analytics`
+WHERE is_negative_qty_non_c = TRUE
+GROUP BY StockCode
+ORDER BY total_unit_negatif DESC
+LIMIT 10;
