@@ -1,0 +1,14 @@
+SELECT
+  tahun,
+  bulan,
+  FORMAT('%04d-%02d', tahun, bulan) AS periode,
+  COUNT(DISTINCT Invoice) AS jumlah_invoice,
+  SUM(Quantity) AS total_unit,
+  COUNT(DISTINCT CustomerID) AS jumlah_pelanggan,
+  ROUND(SUM(nilai_transaksi), 2) AS total_penjualan
+FROM `big-data-online-retail-ii.online_retail_ii.online_retail_analytics`
+WHERE is_cancellation = FALSE
+  AND Quantity > 0
+  AND Price > 0
+GROUP BY tahun, bulan
+ORDER BY tahun, bulan;
