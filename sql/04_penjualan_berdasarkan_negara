@@ -1,0 +1,13 @@
+SELECT
+  Country,
+  COUNT(DISTINCT Invoice) AS jumlah_invoice,
+  COUNT(DISTINCT CustomerID) AS jumlah_pelanggan,
+  SUM(Quantity) AS total_unit,
+  ROUND(SUM(nilai_transaksi), 2) AS total_penjualan
+FROM `big-data-online-retail-ii.online_retail_ii.online_retail_analytics`
+WHERE is_cancellation = FALSE
+  AND Quantity > 0
+  AND Price > 0
+GROUP BY Country
+ORDER BY total_penjualan DESC
+LIMIT 10;
