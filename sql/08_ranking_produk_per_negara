@@ -1,0 +1,30 @@
+WITH agregat AS (
+  SELECT
+    Country,
+    StockCode,
+    STRING_AGG(DISTINCT Description, ' | ') AS deskripsi_produk,
+    SUM(Quantity) AS total_unit,
+    COUNT(DISTINCT Invoice) AS jumlah_invoice,
+    ROUND(SUM(nilai_transaksi), 2) AS total_penjualan
+  FROM `big-data-online-retail-ii.online_retail_ii.online_retail_analytics`
+  WHERE is_cancellation = FALSE
+    AND Quantity > 0
+    AND Price > 0
+    AND StockCode NOT IN ('M', 'DOT', 'POST')
+    AND Description IS NOT NULL
+  GROUP BY Country, StockCode
+), ranking AS (
+  SELECT
+    *,
+    ROW_NUMBER() OVER (
+      PARTITION BY Country
+      ORDER BY total_penjualan DESC
+    ) AS peringkat
+  FROM agregat
+)
+SELECT
+  Country, peringkat, StockCode, deskripsi_produk,
+  total_unit, jumlah_invoice, total_penjualan
+FROM ranking
+WHERE peringkat <= 3
+ORDER BY Country, peringkat;
